@@ -275,3 +275,14 @@ a.tile:hover{background:var(--ink);color:var(--bg)}
 .price-now{font-weight:700;color:var(--ink)}
 .price-was{margin-left:6px;font-weight:400;font-size:.86em;color:var(--ink-3);text-decoration-thickness:1px}
 .pd-price .price-now{font-size:1.25rem}
+
+/* size guide (supplied chart image is light text on transparent, so it sits on the site's dark ink surface) */
+.size-guide{margin-top:4px}
+.size-guide summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.size-guide summary::-webkit-details-marker{display:none}
+.size-guide summary::after{content:"+";font-size:1rem;line-height:1}
+.size-guide[open] summary::after{content:"–"}
+.size-guide-panel{margin-top:12px;background:var(--ink);padding:clamp(8px,2vw,16px)}
+.size-guide-panel img{display:block;width:100%;height:auto}
+.size-guide-full{display:inline-block;margin-top:8px;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bg);opacity:.75}
+.size-guide-full:hover{opacity:1}

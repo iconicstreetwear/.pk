@@ -111,6 +111,7 @@ const CONTENT = {
         { size: "M", status: "AVAILABLE" },
         { size: "L", status: "AVAILABLE" },
       ],
+      sizeChart: "assets/images/size-charts/redstar-long-sleeve-size-guide.png",   // supplied size guide image, shown as uploaded
       price: "PKR 3,500",
       originalPrice: "PKR 4,500",   // shown crossed out beside the sale price
       sale: true,                   // shows the SALE badge on cards and the product page
