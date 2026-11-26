@@ -134,8 +134,8 @@ const CONTENT = {
       style: "",
       material: "100% Cotton, 220 GSM, soft-touch fabric, pre-shrunk, with a ribbed crew neck.",
       origin: "",
-      sizes: ["S", "M", "L"],
-      hideSizeNote: true,   // no size chart exists, so the "coming soon" note is hidden for this product
+      sizes: ["S", "M"],
+      sizeChart: "assets/images/size-charts/signature-tee-size-guide.png",   // supplied size guide image (S and M), shown as uploaded
       price: "PKR 1,500",
       status: "AVAILABLE",
       shortDescription: "A clean signature tee built around comfort, structure and everyday streetwear.",
