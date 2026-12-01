@@ -89,6 +89,21 @@ const CONTENT = {
      images: each product only ever uses its own images.           */
   products: [
     {
+      id: "wallet",
+      slug: "wallet",
+      code: "",
+      name: "Wallet",
+      category: "Wallets & Bags",
+      section: "wallets-bags",
+      color: "", fit: "", style: "", material: "", origin: "",
+      sizes: [],
+      price: "",
+      status: "AVAILABLE",
+      shortDescription: "View our Wallet Story section on Instagram for pictures and more details. Message us on Instagram for inquiries.",
+      description: "View our Wallet Story section on Instagram for pictures and more details. Message us on Instagram for inquiries.",
+      images: ["assets/images/products/wallet/wallet-01.jpg"],
+    },
+    {
       id: "redstar-long-sleeve",
       slug: "redstar-long-sleeve",
       code: "",                       // no product code supplied — leave empty rather than invent one
@@ -171,6 +186,15 @@ const CONTENT = {
     { label: "Jewellery", href: "jewellery.html", state: "soon" },
     { label: "Others", href: "", state: "soon" },
   ],
+
+  /* First-visit welcome popup (shown once per browser session until dismissed) */
+  welcome: {
+    heading: "Welcome to ICONICWEAR",
+    text: "Discover your next favourite fit.",
+    highlight: "FREE SHIPPING on orders above PKR 3,000!",
+    button: "Shop Now",
+    href: "collection.html",
+  },
 
   sizeNote: "Size chart coming soon.",
 

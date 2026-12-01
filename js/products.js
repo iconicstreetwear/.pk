@@ -9,6 +9,8 @@ const priceText = (p) => {
 };
 const saleBadge = () => { const b = document.createElement("span"); b.className = "badge badge-sale"; b.textContent = "Sale"; return b; };
 const instaUrl = () => CONTENT.social.iconicwear.url;
+const ACCESSORY_SECTIONS = ["watches", "wallets-bags"];            // listed under Sidequest, not in the clothing grids
+const clothing = () => CONTENT.products.filter((p) => !ACCESSORY_SECTIONS.includes(p.section));
 const codeOf = (p) => ("code" in p) ? p.code : p.id;   // products without a supplied code show none
 const BADGE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 16h15.5a2.5 2.5 0 0 0 2.5-2.5V13a5 5 0 0 0-5-5H9.5C6 8 4 10.5 3 16z"/><path d="M3 19.5h18"/><path d="M13 11.5h4"/></svg>';
 
@@ -51,7 +53,7 @@ function renderGrid(mount, list) {
 /* Homepage "New in" and any [data-products] grid */
 function initGrids() {
   const home = document.getElementById("home-grid");
-  if (home) renderGrid(home, CONTENT.products);
+  if (home) renderGrid(home, clothing());
 
   const cat = document.getElementById("category-grid");
   if (cat) {
@@ -66,7 +68,7 @@ function initGrids() {
     }
   }
   const all = document.getElementById("all-grid");
-  if (all) renderGrid(all, CONTENT.products);
+  if (all) renderGrid(all, clothing());
 }
 
 /* ---------------- Product detail ---------------- */

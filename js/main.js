@@ -191,6 +191,40 @@ function renderFAQAccordion(mountId, items) {
   }));
 }
 
+/* ---------------- First-visit welcome popup ---------------- */
+function showWelcomePopup() {
+  const cfg = CONTENT.welcome;
+  if (!cfg) return;
+  try { if (sessionStorage.getItem("icw-welcome-dismissed")) return; } catch (e) {}
+  const opener = document.activeElement;
+  const el = document.createElement("div");
+  el.className = "welcome-overlay";
+  el.innerHTML = `
+    <div class="welcome-panel" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <button type="button" class="welcome-close" aria-label="Close">&times;</button>
+      <p class="eyebrow">ICONICWEAR</p>
+      <h2 class="display" id="welcome-title">${esc(cfg.heading)}</h2>
+      <p class="welcome-text">${esc(cfg.text)}</p>
+      <p class="welcome-highlight">${esc(cfg.highlight)}</p>
+      <a class="btn btn-primary btn-block" href="${esc(cfg.href)}">${esc(cfg.button)} →</a>
+    </div>`;
+  const close = () => {
+    try { sessionStorage.setItem("icw-welcome-dismissed", "1"); } catch (e) {}
+    el.classList.remove("is-visible");
+    document.removeEventListener("keydown", onKey);
+    setTimeout(() => { el.remove(); if (opener && opener.focus) opener.focus(); }, 450);
+  };
+  const onKey = (e) => { if (e.key === "Escape") close(); };
+  el.addEventListener("click", (e) => { if (e.target === el) close(); });
+  el.querySelector(".welcome-close").addEventListener("click", close);
+  el.querySelector(".btn").addEventListener("click", () => { try { sessionStorage.setItem("icw-welcome-dismissed", "1"); } catch (e) {} });
+  setTimeout(() => {
+    document.body.appendChild(el);
+    document.addEventListener("keydown", onKey);
+    requestAnimationFrame(() => { el.classList.add("is-visible"); el.querySelector(".welcome-close").focus(); });
+  }, 900);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-  renderNav(); renderStrips("strips"); renderFooter(); initScrollReveal(); initBackToTop(); showCookieNotice(false);
+  renderNav(); renderStrips("strips"); renderFooter(); initScrollReveal(); initBackToTop(); showCookieNotice(false); showWelcomePopup();
 });

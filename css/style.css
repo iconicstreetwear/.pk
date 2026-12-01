@@ -286,3 +286,14 @@ a.tile:hover{background:var(--ink);color:var(--bg)}
 .size-guide-panel img{display:block;width:100%;height:auto}
 .size-guide-full{display:inline-block;margin-top:8px;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bg);opacity:.75}
 .size-guide-full:hover{opacity:1}
+
+/* first-visit welcome popup */
+.welcome-overlay{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(27,24,20,.55);opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s}
+.welcome-overlay.is-visible{opacity:1;visibility:visible}
+.welcome-panel{position:relative;width:100%;max-width:440px;background:var(--bg);border:1px solid var(--ink);padding:clamp(28px,5vw,44px);text-align:center;transform:translateY(18px) scale(.97);opacity:0;transition:transform .55s var(--ease),opacity .55s var(--ease)}
+.welcome-overlay.is-visible .welcome-panel{transform:none;opacity:1}
+.welcome-close{position:absolute;top:10px;right:10px;width:40px;height:40px;font-size:1.7rem;line-height:1;display:flex;align-items:center;justify-content:center;transition:transform .3s var(--ease)}
+.welcome-close:hover{transform:rotate(90deg)}
+.welcome-panel .display{font-size:clamp(2.2rem,7vw,3rem);margin:10px 0 12px}
+.welcome-text{color:var(--ink-2);margin-bottom:18px}
+.welcome-highlight{background:var(--bg-2);border:1px solid var(--line-2);color:var(--ink);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:12px 14px;margin-bottom:22px}
